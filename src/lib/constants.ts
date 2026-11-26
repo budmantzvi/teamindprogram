@@ -43,7 +43,7 @@ export const FALLBACK_IMAGES: any = {
 };
 
 export const DEFAULT_CONFIG: any = {
-  contactEmail: 'support@teamindprogram.com', // Primary fallback
+  contactEmail: 'info@teamindprogram.com', // Primary fallback
   notificationAdmins: ['budmantzvi@gmail.com'], // Hardcoded safety defaults
   allAdmins: ['budmantzvi@gmail.com'],
   contactPhone: '972504170209',
@@ -283,7 +283,7 @@ export const DEFAULT_CONFIG: any = {
     <p>We use Grow for payment processing and automation. We also use Firebase for data storage. We do not sell or share your personal information with any other third parties for marketing purposes.</p>
 
     <h2>Contact Us</h2>
-    <p>If you have questions or comments about this policy, you may email us at support@teamindprogram.com.</p>
+    <p>If you have questions or comments about this policy, you may email us at info@teamindprogram.com.</p>
   `,
   privacyPolicyHtml_he: `
     <h2>מבוא</h2>
@@ -312,7 +312,7 @@ export const DEFAULT_CONFIG: any = {
     <p>אנו משתמשים ב"Grow" לצורך עיבוד תשלומים ואוטומציה. אנו משתמשים גם ב-Firebase לאחסון נתונים. איננו מוכרים או משתפים את המידע האישי שלך עם צדדים שלישיים אחרים למטרות שיווק.</p>
 
     <h2>צרו קשר</h2>
-    <p>אם יש לך שאלות או הערות לגבי מדיניות זו, תוכל לשלוח לנו דוא"ל לכתובת support@teamindprogram.com.</p>
+    <p>אם יש לך שאלות או הערות לגבי מדיניות זו, תוכל לשלוח לנו דוא"ל לכתובת info@teamindprogram.com.</p>
   `,
   termsOfServiceHtml: `
     <h2>Agreement to Terms</h2>

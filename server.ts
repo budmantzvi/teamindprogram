@@ -10,7 +10,7 @@ dotenv.config();
 console.log("================ SERVER STARTUP ================");
 console.log("NODE_ENV:", process.env.NODE_ENV);
 console.log("RESEND_API_KEY:", process.env.RESEND_API_KEY ? "EXISTS (Starts with " + process.env.RESEND_API_KEY.substring(0, 5) + "...)" : "MISSING");
-console.log("RESEND_SENDER_EMAIL:", process.env.RESEND_SENDER_EMAIL || "NOT SET (Defaulting to support@teamindprogram.com)");
+console.log("RESEND_SENDER_EMAIL:", process.env.RESEND_SENDER_EMAIL || "NOT SET (Defaulting to info@teamindprogram.com)");
 console.log("CONTACT_EMAIL:", process.env.CONTACT_EMAIL || "NOT SET");
 console.log("MAKE_PAYMENT_WEBHOOK_URL:", process.env.MAKE_PAYMENT_WEBHOOK_URL ? "EXISTS" : "MISSING");
 console.log("================================================");
@@ -262,7 +262,7 @@ async function startServer() {
         if (recipients.length > 0) {
           console.log(`[ContactForm] Sending to: ${recipients.join(', ')}`);
           
-          const senderEmail = process.env.RESEND_SENDER_EMAIL || 'support@teamindprogram.com';
+          const senderEmail = process.env.RESEND_SENDER_EMAIL || 'info@teamindprogram.com';
           const submissionDate = formatDateForEmail();
           
           const emailPromises = recipients.map(recipient => 
@@ -304,7 +304,7 @@ async function startServer() {
       // 2. Email to Client
       if (nSetting === 'both' || nSetting === 'sender') {
         try {
-          const senderEmail = process.env.RESEND_SENDER_EMAIL || 'support@teamindprogram.com';
+          const senderEmail = process.env.RESEND_SENDER_EMAIL || 'info@teamindprogram.com';
           const isHe = language === 'he';
           
           const subject = isHe ? `תודה על פנייתך, ${name}!` : `Thanks for reaching out, ${name}!`;
@@ -331,7 +331,7 @@ async function startServer() {
           const { data, error } = await resend.emails.send({
             from: `TEAMIND <${senderEmail}>`,
             to: [email],
-            replyTo: process.env.CONTACT_EMAIL || (recipients[0] || 'support@teamindprogram.com'),
+            replyTo: process.env.CONTACT_EMAIL || (recipients[0] || 'info@teamindprogram.com'),
             subject: subject,
             html: html,
           });
@@ -568,7 +568,7 @@ async function startServer() {
     }
 
     const emailTasks: Promise<any>[] = [];
-    const senderEmail = process.env.RESEND_SENDER_EMAIL || 'support@teamindprogram.com';
+    const senderEmail = process.env.RESEND_SENDER_EMAIL || 'info@teamindprogram.com';
     const orderDate = formatDateForEmail();
     const isHe = language === 'he';
 

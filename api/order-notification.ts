@@ -224,7 +224,7 @@ export default async function handler(req: any, res: any) {
 
   try {
     const orderDate = formatDateForEmail();
-    const senderEmail = process.env.RESEND_SENDER_EMAIL || 'support@teamindprogram.com';
+    const senderEmail = process.env.RESEND_SENDER_EMAIL || 'info@teamindprogram.com';
     const emailTasks: Promise<any>[] = [];
 
     const adminHtml = `

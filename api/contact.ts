@@ -147,7 +147,7 @@ export default async function handler(req: any, res: any) {
     if ((notificationSetting === 'both' || notificationSetting === 'admin') && recipients.length > 0) {
       const emailPromises = recipients.map(recipient => 
         resend.emails.send({
-          from: 'TEAMIND Contact <support@teamindprogram.com>',
+          from: 'TEAMIND Contact <info@teamindprogram.com>',
           to: [recipient],
           replyTo: email, // Allow admin to reply directly to user
           subject: `New Message from ${name}`,
@@ -209,9 +209,9 @@ export default async function handler(req: any, res: any) {
       `;
 
       const { data, error } = await resend.emails.send({
-        from: 'TEAMIND <support@teamindprogram.com>',
+        from: 'TEAMIND <info@teamindprogram.com>',
         to: [email],
-        replyTo: process.env.CONTACT_EMAIL || (recipients[0] || 'support@teamindprogram.com'),
+        replyTo: process.env.CONTACT_EMAIL || (recipients[0] || 'info@teamindprogram.com'),
         subject: subject,
         html: html,
       });

@@ -649,7 +649,7 @@ export const Footer = () => {
   const isHe = /^\/he($|\/)/.test(location.pathname);
   const prefix = isHe ? '/he' : '';
 
-  const contactEmail = siteConfig?.contactEmail || "support@teamindprogram.com";
+  const contactEmail = siteConfig?.contactEmail || "info@teamindprogram.com";
   const contactPhone = siteConfig?.contactPhone || "972503422600";
   const footerText = t_config('footerText');
 
