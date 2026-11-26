@@ -197,7 +197,8 @@ export default function Home() {
     Award, Heart, Users, Star, Brain, Zap, Clock, ShieldCheck, Target, Sparkles, BookOpen, Layers
   };
 
-  const contactEmail = siteConfig?.contactEmail || DEFAULT_CONFIG.contactEmail;
+  const rawContactEmail = siteConfig?.contactEmail || DEFAULT_CONFIG.contactEmail;
+  const contactEmail = (rawContactEmail && !rawContactEmail.includes('support@')) ? rawContactEmail : 'info@teamindprogram.com';
   const contactPhone = siteConfig?.contactPhone || DEFAULT_CONFIG.contactPhone;
 
   const videoUrl = t_config('videoUrl');
@@ -559,13 +560,13 @@ export default function Home() {
                 ];
                 const colorClass = palette[i % palette.length];
                 return (
-                    <Link key={i} to={`${prefix}${item.link}`} className="flex flex-col p-6 sm:p-8 md:p-8 lg:p-12 bg-white rounded-[40px] md:rounded-[48px] border border-slate-100 shadow-sm hover:shadow-2xl transition-all group hover:-translate-y-2 min-h-[300px] md:min-h-[340px] lg:min-h-[320px]">
+                    <div key={i} className="flex flex-col p-6 sm:p-8 md:p-8 lg:p-12 bg-white rounded-[40px] md:rounded-[48px] border border-slate-100 shadow-sm hover:shadow-2xl transition-all group hover:-translate-y-2 min-h-[300px] md:min-h-[340px] lg:min-h-[320px]">
                       <div className={`w-14 h-14 sm:w-16 sm:h-16 md:w-16 md:h-16 lg:w-20 lg:h-20 ${colorClass.split(' ')[0]} rounded-2xl md:rounded-[28px] flex items-center justify-center ${colorClass.split(' ')[1]} mb-6 sm:mb-8 group-hover:scale-110 transition-transform shrink-0`}>
                         <IconComp className="w-7 h-7 sm:w-8 sm:h-8 md:w-8 md:h-8 lg:w-10 lg:h-10" />
                       </div>
                       <h3 className="text-lg sm:text-xl md:text-xl lg:text-3xl font-bold mb-3 sm:mb-4 md:mb-6 tracking-tight leading-snug">{item.title}</h3>
                       <p className="text-slate-500 font-medium leading-relaxed text-start text-sm md:text-sm lg:text-base flex-grow">{item.desc}</p>
-                    </Link>
+                    </div>
                 );
               })}
             </div>

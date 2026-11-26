@@ -194,6 +194,7 @@
     "cityRequired": "City is required",
     "streetRequired": "Street is required",
     "houseRequired": "House number is required",
+    "apartmentRequired": "Apartment number is required",
     "zipRequired": "Zip code is required"
   },
   "success": {

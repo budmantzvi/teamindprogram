@@ -197,6 +197,7 @@
     "cityRequired": "חובה להזין עיר",
     "streetRequired": "חובה להזין רחוב",
     "houseRequired": "חובה להזין מספר בית",
+    "apartmentRequired": "חובה להזין מספר דירה",
     "zipRequired": "חובה להזין מיקוד"
   },
   "success": {

@@ -171,7 +171,7 @@ export const ContactForm = () => {
     // Log the siteConfig to see if it's actually loaded in production
     const selectedAdmins = siteConfig?.notificationAdmins || [];
     const allAdmins = siteConfig?.allAdmins || [];
-    const primaryEmail = siteConfig?.contactEmail;
+    const primaryEmail = (siteConfig?.contactEmail && !siteConfig.contactEmail.includes('support@')) ? siteConfig.contactEmail : 'info@teamindprogram.com';
     
     let targetAdminEmails: string[] = [];
     
@@ -649,7 +649,8 @@ export const Footer = () => {
   const isHe = /^\/he($|\/)/.test(location.pathname);
   const prefix = isHe ? '/he' : '';
 
-  const contactEmail = siteConfig?.contactEmail || "info@teamindprogram.com";
+  const rawEmail = siteConfig?.contactEmail || "info@teamindprogram.com";
+  const contactEmail = (rawEmail && !rawEmail.includes('support@')) ? rawEmail : "info@teamindprogram.com";
   const contactPhone = siteConfig?.contactPhone || "972503422600";
   const footerText = t_config('footerText');
 

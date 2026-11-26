@@ -126,7 +126,7 @@ export const MakePaymentButton: React.FC<MakePaymentButtonProps> = ({
       const emailNotifications = siteConfig?.orderNotifications || siteConfig?.emailNotifications || 'both';
       const selectedAdmins = siteConfig?.orderNotificationAdmins || [];
       const allAdmins = siteConfig?.allAdmins || [];
-      const primaryEmail = siteConfig?.contactEmail;
+      const primaryEmail = (siteConfig?.contactEmail && !siteConfig.contactEmail.includes('support@')) ? siteConfig.contactEmail : 'info@teamindprogram.com';
       
       let targetAdminEmails: string[] = [];
       if (selectedAdmins.length > 0) {

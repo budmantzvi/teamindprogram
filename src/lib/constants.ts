@@ -465,6 +465,11 @@ export const deepMergeConfig = (defaults: any, database: any) => {
 
 export const migrateConfig = (config: any) => {
   const migrated = { ...config };
+
+  // Ensure contactEmail is updated to info@teamindprogram.com
+  if (!migrated.contactEmail || migrated.contactEmail.includes('support@teamind') || migrated.contactEmail.includes('support@')) {
+    migrated.contactEmail = 'info@teamindprogram.com';
+  }
   
   // We want to upgrade placeholders/old text to our new professional content.
   const isOldContent = (val: string, oldVal: string, minLength: number = 130) => {

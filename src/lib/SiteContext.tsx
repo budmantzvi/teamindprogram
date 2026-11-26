@@ -111,7 +111,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const finalConfig = deepMergeConfig(DEFAULT_CONFIG, migrated);
           setSiteConfig(finalConfig);
           // Auto-cache
-          try { localStorage.setItem('cached_site_config', JSON.stringify(data)); } catch (e) {}
+          try { localStorage.setItem('cached_site_config', JSON.stringify(finalConfig)); } catch (e) {}
         };
 
         const processImagesData = (snap: any, timestamp?: string) => {

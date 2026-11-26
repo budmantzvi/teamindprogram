@@ -27,7 +27,7 @@ export const ProgramFlipCard = ({ title, description, link, image, color }: Prog
 
   return (
     <div 
-      className="h-[460px] sm:h-[500px] [perspective:1000px] cursor-pointer group"
+      className="h-[460px] sm:h-[500px] [perspective:1000px] cursor-default group"
       onClick={handleToggleFlip}
     >
       <div 
@@ -60,7 +60,7 @@ export const ProgramFlipCard = ({ title, description, link, image, color }: Prog
           </div>
           <Link 
             to={link} 
-            className="w-full h-12 sm:h-16 shrink-0 bg-white text-slate-900 font-black rounded-full flex items-center justify-center transition-all active:scale-95 text-base sm:text-lg shadow-xl shadow-black/10"
+            className="w-full h-12 sm:h-16 shrink-0 bg-white text-slate-900 font-black rounded-full flex items-center justify-center transition-all active:scale-95 text-base sm:text-lg shadow-xl shadow-black/10 cursor-pointer"
             onClick={(e) => e.stopPropagation()}
           >
             {t('common.goToProgram', { defaultValue: 'View Program' })}

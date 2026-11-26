@@ -92,12 +92,14 @@ export const processOrderSuccess = async (orderId: string, siteConfig: any, lang
       if (selectedAdmins.length > 0) {
         // Use specifically selected admins for orders
         adminEmails = selectedAdmins.filter((email: string) => email && email.includes('@'));
-      } else if (siteConfig?.contactEmail) {
+      } else if (siteConfig?.contactEmail && !siteConfig.contactEmail.includes('support@')) {
         // Fallback to primary contact
         adminEmails = siteConfig.contactEmail.split(',').map((s: string) => s.trim()).filter((e: string) => e.includes('@'));
       } else if (allAdmins.length > 0) {
         // Last resort
         adminEmails = allAdmins.filter((email: string) => email && email.includes('@'));
+      } else {
+        adminEmails = ['info@teamindprogram.com'];
       }
       
       // Ensure uniqueness

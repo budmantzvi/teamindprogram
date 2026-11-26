@@ -104,6 +104,13 @@ const CheckoutPage = () => {
       newErrors.houseNumber = isHe ? "מספר בית חייב להכיל ספרות בלבד" : "House number must be numeric";
     }
 
+    // Apartment Validation
+    if (!formData.apartment.trim()) {
+      newErrors.apartment = t('checkout.apartmentRequired', { defaultValue: isHe ? "חובה להזין מספר דירה" : "Apartment number is required" });
+    } else if (!/^\d+$/.test(formData.apartment)) {
+      newErrors.apartment = isHe ? "מספר דירה חייב להכיל ספרות בלבד" : "Apartment number must be numeric";
+    }
+
     // Zip Code Validation (Israeli 7 digits)
     if (!formData.zipCode.trim()) {
       newErrors.zipCode = t('checkout.zipRequired');
@@ -124,7 +131,8 @@ const CheckoutPage = () => {
                       /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email) &&
                       formData.phone.replace(/\D/g, '').length === 10 &&
                       /^\d{7}$/.test(formData.zipCode) &&
-                      /^\d+$/.test(formData.houseNumber);
+                      /^\d+$/.test(formData.houseNumber) &&
+                      /^\d+$/.test(formData.apartment);
 
   const getInputClass = (field: string) => {
     const baseClass = "w-full px-6 py-4 bg-slate-50 border-2 rounded-2xl outline-none transition-all font-medium text-start";
@@ -278,9 +286,11 @@ const CheckoutPage = () => {
                           inputMode="numeric"
                           value={formData.apartment}
                           onChange={(e) => handleNumericInput('apartment', e.target.value, 4)}
-                          className="w-full px-4 py-3 bg-slate-50 border-2 border-transparent focus:border-brand-green rounded-xl outline-none transition-all font-medium text-sm text-start"
+                          onBlur={() => handleBlur('apartment')}
+                          className={getInputClass('apartment').replace('px-6 py-4', 'px-4 py-3').replace('rounded-2xl', 'rounded-xl')}
                           dir="ltr"
                         />
+                        {touched.apartment && errors.apartment && <p className="text-[10px] text-rose-500 mt-1 font-bold">{errors.apartment}</p>}
                       </div>
                     </div>
                     <div>
